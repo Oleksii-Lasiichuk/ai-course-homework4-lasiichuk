@@ -6,7 +6,7 @@ MODELS = {
 }
 
 
-def load_model(name, dtype="float16", max_model_len=2048, tensor_parallel_size=1):
+def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2):
     return LLM(
         model=MODELS.get(name, name),
         dtype=dtype,
