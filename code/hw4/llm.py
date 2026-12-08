@@ -5,6 +5,7 @@ MODELS = {
     "mamay": "INSAIT-Institute/MamayLM-Gemma-3-4B-IT-v1.0",
 }
 
+
 def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2):
     # Gemma 3 has 256-wide heads, so in float32 the default attention tiles need more
     # than the 64 KB of shared memory a T4 has; FlexAttention with 16x16 tiles fits
