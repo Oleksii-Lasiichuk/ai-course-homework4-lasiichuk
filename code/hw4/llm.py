@@ -7,6 +7,8 @@ MODELS = {
 
 
 def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2):
+    # T4 has 64 KB shared memory per block; the default Triton attention kernel needs 80 KB in float32
+    backend = "FLEX_ATTENTION" if dtype == "float32" else None
     return LLM(
         model=MODELS.get(name, name),
         dtype=dtype,
@@ -14,6 +16,7 @@ def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2
         tensor_parallel_size=tensor_parallel_size,
         gpu_memory_utilization=0.9,
         limit_mm_per_prompt={"image": 0},
+        attention_config={"backend": backend},
         seed=0,
     )
 
