@@ -1,14 +1,27 @@
 from vllm import LLM, SamplingParams
+from vllm.v1.attention.backends import flex_attention
 
 MODELS = {
     "gemma": "google/gemma-3-4b-it",
     "mamay": "INSAIT-Institute/MamayLM-Gemma-3-4B-IT-v1.0",
 }
 
+_kernel_options = flex_attention.get_kernel_options
+
+
+def _single_stage_kernel_options(*args, **kwargs):
+    # Gemma 3 has 256-wide heads: in float32 a pipelined attention kernel needs
+    # more than the 64 KB of shared memory a T4 has, a single stage fits
+    options = _kernel_options(*args, **kwargs)
+    options["num_stages"] = 1
+    return options
+
 
 def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2):
-    # T4 has 64 KB shared memory per block; the default Triton attention kernel needs 80 KB in float32
-    backend = "FLEX_ATTENTION" if dtype == "float32" else None
+    backend = None
+    if dtype == "float32":
+        flex_attention.get_kernel_options = _single_stage_kernel_options
+        backend = "FLEX_ATTENTION"
     return LLM(
         model=MODELS.get(name, name),
         dtype=dtype,
