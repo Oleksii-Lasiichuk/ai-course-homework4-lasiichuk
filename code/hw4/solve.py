@@ -50,12 +50,12 @@ def build_exemplars(solved, k=3):
     }
 
 
-def majority(preds):
-    votes = Counter(p for p in preds if isinstance(p, str))
-    return votes.most_common(1)[0][0] if votes else None
+def confident_vote(samples, min_votes):
+    votes = Counter(p for p in samples if isinstance(p, str)).most_common(1)
+    return votes[0][0] if votes and votes[0][1] >= min_votes else None
 
 
-def solve_voting(llm, cot, pot, exemplars, n=8, temperature=0.7):
+def solve_voting(llm, cot, pot, exemplars, n=8, temperature=0.7, min_votes=7):
     out = pot[["id", "skill", "statement"]].copy()
     if "answer" in pot:
         out["answer"] = pot["answer"]
@@ -67,8 +67,7 @@ def solve_voting(llm, cot, pot, exemplars, n=8, temperature=0.7):
     hard = out[~out["agree"]]
     if len(hard):
         _, samples = sample_programs(llm, hard, exemplars, n=n, temperature=temperature)
-        votes = [majority([p, c, *s]) for p, c, s in zip(hard["pot"], hard["cot"], samples)]
-        out.loc[hard.index, "pred"] = votes
+        out.loc[hard.index, "pred"] = [confident_vote(s, min_votes) for s in samples]
         out.loc[hard.index, "votes"] = [str(Counter(x for x in s if x)) for s in samples]
     out["pred"] = out["pred"].fillna(out["cot"])
     return out
