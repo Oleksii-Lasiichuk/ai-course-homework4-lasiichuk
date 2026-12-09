@@ -1,0 +1,394 @@
+{
+ "AVG": [
+  [
+   "Знайди середнє арифметичне чисел 13, 11 і 3.",
+   "from fractions import Fraction\n\na = Fraction(13)\nb = Fraction(11)\nc = Fraction(3)\n\nanswer = (a + b + c) / 3\n\nprint(answer)"
+  ],
+  [
+   "Знайди середнє арифметичне чисел 6, 13 і 11.",
+   "from fractions import Fraction\n\na = Fraction(6)\nb = Fraction(13)\nc = Fraction(11)\n\nanswer = (a + b + c) / 3\n\nprint(answer)"
+  ],
+  [
+   "Знайди середнє арифметичне чисел 16, 23 і 21.",
+   "from fractions import Fraction\n\na = Fraction(16)\nb = Fraction(23)\nc = Fraction(21)\n\nanswer = (a + b + c) / 3\n\nprint(answer)"
+  ]
+ ],
+ "D-ADD": [
+  [
+   "Обчисли: 8,3 + 2,8",
+   "from fractions import Fraction\n\na = Fraction(\"8.3\")\nb = Fraction(\"2.8\")\nanswer = a + b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 7,9 + 2,3",
+   "from fractions import Fraction\n\na = Fraction(\"7.9\")\nb = Fraction(\"2.3\")\nanswer = a + b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 7,9 + 9,4",
+   "from fractions import Fraction\n\na = Fraction(\"7.9\")\nb = Fraction(\"9.4\")\nanswer = a + b\nprint(answer)"
+  ]
+ ],
+ "D-MUL10": [
+  [
+   "Обчисли: 91,45 × 10",
+   "from fractions import Fraction\n\nnumber = Fraction(\"91.45\")\nresult = number * 10\n\nprint(result)"
+  ],
+  [
+   "Обчисли: 34,57 × 10",
+   "from fractions import Fraction\n\nnumber = Fraction(\"34.57\")\nresult = number * 10\n\nprint(result)"
+  ],
+  [
+   "Обчисли: 6,954 × 10",
+   "from fractions import Fraction\n\nnumber = Fraction(\"6.954\")\nresult = number * 10\n\nprint(result)"
+  ]
+ ],
+ "D-SUB": [
+  [
+   "Обчисли: 5,17 - 1,7",
+   "from fractions import Fraction\n\nnumber1 = Fraction(\"5.17\")\nnumber2 = Fraction(\"1.7\")\nanswer = number1 - number2\nprint(answer)"
+  ],
+  [
+   "Обчисли: 4,61 - 2,4",
+   "from fractions import Fraction\n\nnumber1 = Fraction(\"4.61\")\nnumber2 = Fraction(\"2.4\")\nanswer = number1 - number2\nprint(answer)"
+  ],
+  [
+   "Обчисли: 13,63 - 4,4",
+   "from fractions import Fraction\n\nnumber1 = Fraction(\"13.63\")\nnumber2 = Fraction(\"4.4\")\nanswer = number1 - number2\nprint(answer)"
+  ]
+ ],
+ "EQ-ADD-SUB": [
+  [
+   "Розв'яжи рівняння: x - 27 = 42",
+   "from fractions import Fraction\n\nx = Fraction(42) + 27\nanswer = x\nprint(answer)"
+  ],
+  [
+   "Розв'яжи рівняння: 72 - x = 59",
+   "from fractions import Fraction\n\nx = 72 - 59\nanswer = Fraction(x)\nprint(answer)"
+  ],
+  [
+   "Розв'яжи рівняння: 70 - x = 41",
+   "from fractions import Fraction\n\nx = 70 - 41\nanswer = Fraction(x)\nprint(answer)"
+  ]
+ ],
+ "EQ-MUL": [
+  [
+   "Розв'яжи рівняння: 22 : x = 2",
+   "from fractions import Fraction\n\nx = Fraction(22, 2)\nanswer = x\nprint(answer)"
+  ],
+  [
+   "Розв'яжи рівняння: 9 × x = 63",
+   "from fractions import Fraction\n\nx = Fraction(63, 9)\nanswer = x\nprint(answer)"
+  ],
+  [
+   "Розв'яжи рівняння: 45 : x = 3",
+   "from fractions import Fraction\n\nx = Fraction(45, 3)\nanswer = x\nprint(answer)"
+  ]
+ ],
+ "F-MIXED": [
+  [
+   "Виділи цілу частину неправильного дробу 26/3.",
+   "from fractions import Fraction\n\nnumerator = 26\ndenominator = 3\n\nanswer = numerator // denominator\nprint(answer)"
+  ],
+  [
+   "Виділи цілу частину неправильного дробу 81/8.",
+   "from fractions import Fraction\n\nnumerator = 81\ndenominator = 8\n\nanswer = numerator // denominator\nprint(answer)"
+  ],
+  [
+   "Виділи цілу частину неправильного дробу 15/2.",
+   "from fractions import Fraction\n\nnumerator = 15\ndenominator = 2\n\nanswer = numerator // denominator\nprint(answer)"
+  ]
+ ],
+ "F-REDUCE": [
+  [
+   "Скороти дріб 4/12 повністю. Який чисельник має скорочений дріб?",
+   "from fractions import Fraction\n\nnumerator = 4\ndenominator = 12\n\n# Знаходимо найбільший спільний дільник (НСД)\ndef gcd(a, b):\n    while(b):\n        a, b = b, a % b\n    return a\n\ncommon_divisor = gcd(numerator, denominator)\n\n# Скорочуємо дріб\nnumerator = numerator // common_divisor\ndenominator = denominator // common_divisor\n\nanswer = numerator\nprint(answer)"
+  ],
+  [
+   "Скороти дріб 8/24 повністю. Який чисельник має скорочений дріб?",
+   "from fractions import Fraction\n\nnumerator = 8\ndenominator = 24\n\n# Знаходимо найбільший спільний дільник (НСД)\ndef gcd(a, b):\n    while(b):\n        a, b = b, a % b\n    return a\n\ncommon_divisor = gcd(numerator, denominator)\n\n# Скорочуємо дріб\nnumerator = numerator // common_divisor\ndenominator = denominator // common_divisor\n\nanswer = numerator\nprint(answer)"
+  ],
+  [
+   "Скороти дріб 40/48 повністю. Який чисельник має скорочений дріб?",
+   "from fractions import Fraction\n\nnumerator = 40\ndenominator = 48\n\n# Знаходимо найбільший спільний дільник (НСД)\ndef gcd(a, b):\n    while(b):\n        a, b = b, a % b\n    return a\n\ncommon_divisor = gcd(numerator, denominator)\n\n# Скорочуємо дріб\nnumerator = numerator // common_divisor\ndenominator = denominator // common_divisor\n\nanswer = numerator\nprint(answer)"
+  ]
+ ],
+ "G-AREA": [
+  [
+   "Площа квадратного аркуша дорівнює 49 см². Знайди довжину сторони.",
+   "from fractions import Fraction\n\narea = Fraction(\"49\")\nside = area ** 0.5\nprint(side)"
+  ],
+  [
+   "Площа квадрата дорівнює 81 км². Знайди довжину сторони.",
+   "from fractions import Fraction\n\narea = Fraction(\"81\")\nside = area ** 0.5\nprint(side)"
+  ],
+  [
+   "Площа квадрата дорівнює 841 мм². Знайди довжину сторони.",
+   "from fractions import Fraction\n\narea = Fraction(\"841\")\nside = area ** 0.5\nprint(side)"
+  ]
+ ],
+ "G-PERIM": [
+  [
+   "Периметр квадрата дорівнює 52 см. Знайди довжину сторони.",
+   "from fractions import Fraction\n\nperimeter = Fraction(52)\nside = perimeter / 4\nanswer = int(side)\nprint(answer)"
+  ],
+  [
+   "Периметр квадратної ділянки дорівнює 64 м. Знайди довжину сторони.",
+   "from fractions import Fraction\n\nperimeter = Fraction(64)\nside = perimeter / 4\nanswer = int(side)\nprint(answer)"
+  ],
+  [
+   "Периметр квадрата дорівнює 20 м. Знайди довжину сторони.",
+   "from fractions import Fraction\n\nperimeter = Fraction(20)\nside = perimeter / 4\nanswer = int(side)\nprint(answer)"
+  ]
+ ],
+ "G-VOL": [
+  [
+   "Знайди об'єм куба з ребром 4 м.",
+   "from fractions import Fraction\n\nedge = 4\nvolume = edge ** 3\nanswer = volume\nprint(answer)"
+  ],
+  [
+   "Знайди об'єм куба з ребром 6 дм.",
+   "from fractions import Fraction\n\nedge = 6\nvolume = Fraction(edge, 1) ** 3\nanswer = volume\nprint(answer)"
+  ],
+  [
+   "Знайди об'єм куба з ребром 9 дм.",
+   "from fractions import Fraction\n\nedge = 9\nvolume = Fraction(edge, 1) ** 3\nanswer = volume\nprint(answer)"
+  ]
+ ],
+ "MOTION": [
+  [
+   "Яхта пливе зі сталою швидкістю 14 км/год. Яку відстань подолано за 2 год? Відповідь дай у км.",
+   "from fractions import Fraction\n\nspeed = Fraction(14)\ntime = 2\ndistance = speed * time\nprint(distance)"
+  ],
+  [
+   "Літак летить зі сталою швидкістю 846 км/год. Яку відстань подолано за 6 год? Відповідь дай у км.",
+   "from fractions import Fraction\n\nspeed = Fraction(\"846\")\ntime = 6\ndistance = speed * time\nprint(distance)"
+  ],
+  [
+   "Туристична група йде зі сталою швидкістю 3 км/год. Яку відстань подолано за 7 год? Відповідь дай у км.",
+   "from fractions import Fraction\n\nspeed = Fraction(3)\ntime = Fraction(7)\ndistance = speed * time\nprint(distance)"
+  ]
+ ],
+ "N-ADD-MULTI": [
+  [
+   "Обчисли: 138 + 495",
+   "from fractions import Fraction\n\na = Fraction(138)\nb = Fraction(495)\nanswer = a + b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 408 + 782",
+   "from fractions import Fraction\n\na = Fraction(408)\nb = Fraction(782)\nanswer = a + b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 139 + 524",
+   "from fractions import Fraction\n\na = Fraction(139)\nb = Fraction(524)\nanswer = a + b\nprint(answer)"
+  ]
+ ],
+ "N-DIV-MULTI": [
+  [
+   "Обчисли: 2715 : 3",
+   "from fractions import Fraction\n\na = Fraction(2715)\nb = Fraction(3)\n\nanswer = a / b\n\nprint(answer)"
+  ],
+  [
+   "Обчисли: 2030 : 5",
+   "from fractions import Fraction\n\na = Fraction(2030)\nb = Fraction(5)\n\nanswer = a / b\n\nprint(answer)"
+  ],
+  [
+   "Обчисли: 2036 : 4",
+   "from fractions import Fraction\n\na = Fraction(2036)\nb = Fraction(4)\n\nanswer = a / b\n\nprint(answer)"
+  ]
+ ],
+ "N-DIVREM": [
+  [
+   "Знайди остачу від ділення 54 на 4.",
+   "from fractions import Fraction\n\na = Fraction(54)\nb = Fraction(4)\nanswer = a % b\nprint(answer)"
+  ],
+  [
+   "Знайди остачу від ділення 41 на 4.",
+   "from fractions import Fraction\n\na = Fraction(41)\nb = Fraction(4)\n\nanswer = a % b\nprint(answer)"
+  ],
+  [
+   "Знайди остачу від ділення 54 на 5.",
+   "from fractions import Fraction\n\na = Fraction(54)\nb = Fraction(5)\n\nanswer = a % b\nprint(answer)"
+  ]
+ ],
+ "N-DIVTEST": [
+  [
+   "Скільки з чисел 988, 839, 741, 987, 321, 371, 931, 515 діляться на 2?",
+   "from fractions import Fraction\n\nnumbers = [Fraction(988), Fraction(839), Fraction(741), Fraction(987), Fraction(321), Fraction(371), Fraction(931), Fraction(515)]\ncount = 0\n\nfor num in numbers:\n    if num % 2 == 0:\n        count += 1\n\nanswer = count\nprint(answer)"
+  ],
+  [
+   "Скільки з чисел 938, 307, 817, 223, 901, 883, 157, 437 діляться на 2?",
+   "from fractions import Fraction\n\nnumbers = [Fraction(938), Fraction(307), Fraction(817), Fraction(223), Fraction(901), Fraction(883), Fraction(157), Fraction(437)]\ncount = 0\n\nfor num in numbers:\n    if num % 2 == 0:\n        count += 1\n\nanswer = count\nprint(answer)"
+  ],
+  [
+   "Скільки з чисел 719, 387, 768, 279, 240, 426, 620, 572 діляться на 2?",
+   "from fractions import Fraction\n\nnumbers = [Fraction(719), Fraction(387), Fraction(768), Fraction(279), Fraction(240), Fraction(426), Fraction(620), Fraction(572)]\ncount = 0\n\nfor num in numbers:\n    if num % 2 == 0:\n        count += 1\n\nanswer = count\nprint(answer)"
+  ]
+ ],
+ "N-GCD": [
+  [
+   "Знайди найбільший спільний дільник чисел 64 і 48.",
+   "from fractions import Fraction\n\ndef gcd(a, b):\n    a = Fraction(a)\n    b = Fraction(b)\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nanswer = gcd(64, 48)\nprint(answer)"
+  ],
+  [
+   "Знайди найбільший спільний дільник чисел 81 і 36.",
+   "from fractions import Fraction\n\ndef gcd(a, b):\n    a = Fraction(a)\n    b = Fraction(b)\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nanswer = gcd(81, 36)\nprint(answer)"
+  ],
+  [
+   "Знайди найбільший спільний дільник чисел 40 і 90.",
+   "from fractions import Fraction\n\ndef gcd(a, b):\n    \"\"\"Обчислює найбільший спільний дільник двох чисел.\"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n\na = Fraction(40)\nb = Fraction(90)\n\nanswer = gcd(a, b)\nprint(answer)"
+  ]
+ ],
+ "N-MUL-MULTI": [
+  [
+   "Обчисли: 19 × 99",
+   "from fractions import Fraction\n\na = Fraction(19)\nb = Fraction(99)\nanswer = a * b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 49 × 17",
+   "from fractions import Fraction\n\na = Fraction(49)\nb = Fraction(17)\nanswer = a * b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 57 × 14",
+   "from fractions import Fraction\n\na = Fraction(57)\nb = Fraction(14)\nanswer = a * b\nprint(answer)"
+  ]
+ ],
+ "N-ORDER": [
+  [
+   "Обчисли: 90 + 7 × 6",
+   "from fractions import Fraction\n\nexpression = 90 + 7 * 6\nanswer = Fraction(expression)\nprint(answer)"
+  ],
+  [
+   "Обчисли: 52 + 4 × 5",
+   "from fractions import Fraction\n\na = Fraction(52)\nb = Fraction(4)\nc = Fraction(5)\n\nanswer = a + b * c\nprint(answer)"
+  ],
+  [
+   "Обчисли: 55 + 9 × 4",
+   "from fractions import Fraction\n\na = Fraction(55)\nb = Fraction(9)\nc = Fraction(4)\n\nanswer = a + b * c\nprint(answer)"
+  ]
+ ],
+ "N-POWER": [
+  [
+   "Обчисли: 7³",
+   "from fractions import Fraction\n\nanswer = Fraction(7) ** 3\nprint(answer)"
+  ],
+  [
+   "Обчисли: 20²",
+   "from fractions import Fraction\n\nanswer = Fraction(20) ** 2\nprint(answer)"
+  ],
+  [
+   "Обчисли: 6²",
+   "from fractions import Fraction\n\na = Fraction(6) ** 2\nanswer = a\nprint(answer)"
+  ]
+ ],
+ "N-ROUND": [
+  [
+   "Округли число 427 до сотень.",
+   "from fractions import Fraction\n\nnumber = Fraction(427)\nrounded_number = number.numerator // 100 * 100\nanswer = rounded_number\nprint(answer)"
+  ],
+  [
+   "Округли число 635 до сотень.",
+   "from fractions import Fraction\n\nnumber = Fraction(635)\nrounded_number = number.numerator // 100 * 100\nanswer = rounded_number\nprint(answer)"
+  ],
+  [
+   "Округли число 540 до сотень.",
+   "from fractions import Fraction\n\nnumber = Fraction(540)\nrounded_number = number.numerator // 100 * 100\nanswer = rounded_number\nprint(answer)"
+  ]
+ ],
+ "N-SUB-MULTI": [
+  [
+   "Обчисли: 304 - 207",
+   "from fractions import Fraction\n\na = Fraction(304)\nb = Fraction(207)\nanswer = a - b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 641 - 638",
+   "from fractions import Fraction\n\na = Fraction(641)\nb = Fraction(638)\nanswer = a - b\nprint(answer)"
+  ],
+  [
+   "Обчисли: 448 - 399",
+   "from fractions import Fraction\n\na = Fraction(448)\nb = Fraction(399)\nanswer = a - b\nprint(answer)"
+  ]
+ ],
+ "P-PCT": [
+  [
+   "Знайди 50% від числа 578.",
+   "from fractions import Fraction\n\nnumber = Fraction(578)\nanswer = number * Fraction(1, 2)\nprint(answer)"
+  ],
+  [
+   "Довжина маршруту 356 км. Туристи вже пройшли 50% маршруту. Скільки кілометрів вони пройшли?",
+   "from fractions import Fraction\n\ndistance = Fraction(356)\ncovered = distance * Fraction(50) / 100\n\nanswer = int(covered)\nprint(answer)"
+  ],
+  [
+   "Довжина маршруту 92 км. Туристи вже пройшли 25% маршруту. Скільки кілометрів вони пройшли?",
+   "from fractions import Fraction\n\ndistance = 92\npercent_covered = 25\ncovered_distance = distance * percent_covered / 100\nanswer = covered_distance\n\nprint(answer)"
+  ]
+ ],
+ "U-LEN": [
+  [
+   "Переведи 250 дм у метри.",
+   "from fractions import Fraction\n\ndm = 250\nmeters = dm / 10\nanswer = meters\nprint(answer)"
+  ],
+  [
+   "Переведи 7 дм у сантиметри.",
+   "from fractions import Fraction\n\ndm = 7\ncm = dm * 10\nanswer = Fraction(cm)\nprint(answer)"
+  ],
+  [
+   "Переведи 220 дм у метри.",
+   "from fractions import Fraction\n\ndm = 220\nmeters = dm / 10\nanswer = meters\nprint(answer)"
+  ]
+ ],
+ "U-MASS": [
+  [
+   "Переведи 20 кг у грами.",
+   "from fractions import Fraction\n\nkg = 20\ngrams = kg * Fraction(1000)\nanswer = grams\nprint(answer)"
+  ],
+  [
+   "Переведи 53 т у кілограми.",
+   "from fractions import Fraction\n\nt_in_kg = 53 * Fraction(1000)\nanswer = int(t_in_kg)\nprint(answer)"
+  ],
+  [
+   "Переведи 56 т у кілограми.",
+   "from fractions import Fraction\n\nt_in_kg = 56 * Fraction(1000)\nanswer = int(t_in_kg)\nprint(answer)"
+  ]
+ ],
+ "U-TIME": [
+  [
+   "Переведи 240 хв у години.",
+   "from fractions import Fraction\n\nminutes = 240\nhours = minutes / 60\nanswer = hours\nprint(answer)"
+  ],
+  [
+   "Переведи 1800 хв у години.",
+   "from fractions import Fraction\n\nminutes = 1800\nhours = minutes / 60\nanswer = hours\nprint(answer)"
+  ],
+  [
+   "Переведи 3060 хв у години.",
+   "from fractions import Fraction\n\nminutes = 3060\nhours = minutes / 60\nanswer = hours\nprint(answer)"
+  ]
+ ],
+ "WORD-1": [
+  [
+   "У кожному кошику є 30 груш. Усього є 12 кошиків. Скільки груш у всіх кошиках разом?",
+   "from fractions import Fraction\n\ntotal_apples = 12 * 30\nanswer = total_apples\nprint(answer)"
+  ],
+  [
+   "У кожному кошику є 36 груш. Усього є 12 кошиків. Скільки груш у всіх кошиках разом?",
+   "from fractions import Fraction\n\ntotal_apples = 12 * 36\nanswer = total_apples\nprint(answer)"
+  ],
+  [
+   "Порівну розклали 20 яблук у 4 кошики. Скільки яблук у кожному кошику?",
+   "from fractions import Fraction\n\napples = 20\nbaskets = 4\n\nanswer = apples / baskets\n\nprint(answer)"
+  ]
+ ],
+ "WORD-2": [
+  [
+   "У залі є 12 рядів, у кожному ряду є 16 стільців. Вільними залишилося 64 стільці. Скільки стільців зайнято?",
+   "from fractions import Fraction\n\ntotal_chairs = 12 * 16\noccupied_chairs = total_chairs - 64\nanswer = occupied_chairs\n\nprint(answer)"
+  ],
+  [
+   "Довжина стрічки 625 см. Спершу відрізали 89 см, а потім ще 209 см. Скільки сантиметрів стрічки лишилося?",
+   "from fractions import Fraction\n\nlength = Fraction(625)\ncut1 = Fraction(89)\ncut2 = Fraction(209)\n\nremaining = length - cut1 - cut2\nprint(remaining)"
+  ],
+  [
+   "Довжина стрічки 563 см. Спершу відрізали 273 см, а потім ще 223 см. Скільки сантиметрів стрічки лишилося?",
+   "from fractions import Fraction\n\nlength = Fraction(563)\ncut1 = Fraction(273)\ncut2 = Fraction(223)\n\nremaining = length - cut1 - cut2\nprint(remaining)"
+  ]
+ ]
+}
