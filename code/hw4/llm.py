@@ -17,7 +17,10 @@ def load_model(name, dtype="float32", max_model_len=2048, tensor_parallel_size=2
         dtype=dtype,
         max_model_len=max_model_len,
         tensor_parallel_size=tensor_parallel_size,
-        gpu_memory_utilization=0.9,
+        gpu_memory_utilization=0.95,
+        # float32 activations are large: smaller prefill chunks and batches leave room for the KV cache
+        max_num_batched_tokens=2048,
+        max_num_seqs=64,
         limit_mm_per_prompt={"image": 0},
         attention_config=attention,
         seed=0,
