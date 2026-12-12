@@ -64,3 +64,10 @@ def format_answer(value, statement):
             decimal = Decimal(value.numerator) / Decimal(value.denominator)
         return format(decimal.normalize(), "f")
     return f"{value.numerator}/{value.denominator}"
+
+
+def program_answer(output, statement):
+    value = parse_number(clean_text(output)) if output else None
+    if value is None:
+        return None
+    return format_answer(value.limit_denominator(10**6), statement)

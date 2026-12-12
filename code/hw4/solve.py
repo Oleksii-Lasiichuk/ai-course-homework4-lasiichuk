@@ -1,6 +1,7 @@
 from collections import Counter
 
-from .answers import clean_text, extract_answer, format_answer, parse_number
+from .answers import extract_answer, format_answer, program_answer
+from .generality import select_answer, verify_programs
 from .llm import generate
 from .program import run_programs
 from .prompts import cot_messages, pot_messages
@@ -12,13 +13,6 @@ def solve_cot(llm, df, **sampling):
     out["completion"] = [c[0] for c in completions]
     out["pred"] = [format_answer(extract_answer(c), s) for c, s in zip(out["completion"], out["statement"])]
     return out
-
-
-def program_answer(output, statement):
-    value = parse_number(clean_text(output)) if output else None
-    if value is None:
-        return None
-    return format_answer(value.limit_denominator(10**6), statement)
 
 
 def sample_programs(llm, df, exemplars=None, n=1, max_tokens=512, **sampling):
@@ -70,6 +64,33 @@ def solve_voting(llm, cot, pot, exemplars, n=8, temperature=0.7, min_votes=7):
         out.loc[hard.index, "pred"] = [confident_vote(s, min_votes) for s in samples]
         out.loc[hard.index, "votes"] = [str(Counter(x for x in s if x)) for s in samples]
     out["pred"] = out["pred"].fillna(out["cot"])
+    return out
+
+
+def solve_verified(llm, cot, df, exemplars, reference, n=8, temperature=0.7):
+    statements = list(df["statement"])
+    codes, preds = sample_programs(llm, df, exemplars)
+    codes, preds = [c[0] for c in codes], [p[0] for p in preds]
+    verdicts = verify_programs(statements, codes, preds, reference)
+    programs = [[(p, v)] for p, v in zip(preds, verdicts)]
+
+    hard = [i for i, v in enumerate(verdicts) if not v]
+    if hard:
+        more_codes, more_preds = sample_programs(llm, df.iloc[hard], exemplars, n=n, temperature=temperature)
+        flat_codes = [c for group in more_codes for c in group]
+        flat_preds = [p for group in more_preds for p in group]
+        flat_statements = [statements[i] for i in hard for _ in range(n)]
+        flat_verdicts = verify_programs(flat_statements, flat_codes, flat_preds, reference)
+        for j, i in enumerate(hard):
+            programs[i] += list(zip(flat_preds[j * n:(j + 1) * n], flat_verdicts[j * n:(j + 1) * n]))
+
+    out = df[[c for c in ["id", "skill", "statement", "answer"] if c in df]].copy()
+    out["cot"] = cot.set_index("id").loc[df["id"], "pred"].values
+    out["pot"] = preds
+    out["code"] = codes
+    out["verified"] = [sum(bool(v) for _, v in group) for group in programs]
+    out["programs"] = [len(group) for group in programs]
+    out["pred"], out["how"] = zip(*[select_answer(c, group) for c, group in zip(out["cot"], programs)])
     return out
 
 
